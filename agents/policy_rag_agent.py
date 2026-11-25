@@ -44,7 +44,7 @@ class SentenceTransformerEmbedding(EmbeddingFunction[Documents]):
 
 @lru_cache(maxsize=1)
 def _embedding_function() -> SentenceTransformerEmbedding:
-    return SentenceTransformerEmbedding()
+    return SentenceTransformerEmbedding(local_files_only=False)
 
 
 def _load_clause_index() -> list[dict[str, Any]]:
